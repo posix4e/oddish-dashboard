@@ -1,0 +1,13 @@
+{
+  "name": "oddish-dashboard",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Small browser dashboard for local or Railway-hosted Oddish APIs.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

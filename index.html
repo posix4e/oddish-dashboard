@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oddish Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Oddish</p>
+        <h1>Run Dashboard</h1>
+      </div>
+      <div id="connectionStatus" class="status-pill muted">Not connected</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls">
+        <div class="field-row">
+          <label>
+            Profile
+            <select id="profileSelect">
+              <option value="local">Local</option>
+              <option value="railway">Railway</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <label class="grow">
+            API URL
+            <input id="apiUrlInput" type="url" spellcheck="false" />
+          </label>
+          <label class="grow">
+            Bearer token
+            <input id="tokenInput" type="password" spellcheck="false" autocomplete="off" />
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="refreshButton">Refresh</button>
+          <button id="saveButton" class="secondary">Save</button>
+          <button id="clearButton" class="ghost">Clear saved settings</button>
+        </div>
+        <p id="profileHint" class="hint"></p>
+      </section>
+
+      <section class="cards" id="summaryCards"></section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="section-head">
+            <h2>Experiments</h2>
+            <span id="experimentCount" class="muted"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Trials</th>
+                  <th>Active</th>
+                  <th>Rewards</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody id="experimentsBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head">
+            <h2>Tasks</h2>
+            <span id="taskCount" class="muted"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Status</th>
+                  <th>Progress</th>
+                  <th>Reward</th>
+                  <th>Experiment</th>
+                </tr>
+              </thead>
+              <tbody id="tasksBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel detail">
+        <div class="section-head">
+          <h2>Selected Task</h2>
+          <span id="selectedTaskTitle" class="muted">Select a task row</span>
+        </div>
+        <div id="taskDetail" class="detail-body"></div>
+      </section>
+
+      <section class="panel detail">
+        <div class="section-head">
+          <h2>Raw Error</h2>
+          <span class="muted">Only shown when a request fails</span>
+        </div>
+        <pre id="errorBox" class="error-box hidden"></pre>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
